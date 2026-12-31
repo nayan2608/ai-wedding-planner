@@ -22,6 +22,6 @@ def web_search(topic: str) -> str:
     try:
         response = _client.search(topic)
         return response
-    except Exception as e:
-        logging.error(f"Error in Tavily tool: {e}")
-        return "Sorry, I couldn't process your request at the moment."
+    except Exception:
+        logging.exception("Web search failed.")
+        return "Web search failed. Please try again later."
